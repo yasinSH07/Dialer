@@ -104,13 +104,10 @@ class CallNotificationManager(private val context: Context) {
             )
 
             var callerName = callContact.name.ifEmpty { context.getString(R.string.unknown_caller) }
-            if (callContact.numberLabel.isNotEmpty()) {
-                callerName += " - ${callContact.numberLabel}"
-            }
-
-            val callerNumberType = if (callContact.name == callContact.number) {
-                callContact.number.getCountryByNumber()
-            } else callContact.numberLabel
+        
+         val callerNumberType = if (callContact.name == callContact.number) {
+    callContact.number.getCountryByNumber()
+} else ""
 
             val contentTextId = when (callState) {
                 Call.STATE_RINGING -> R.string.is_calling
@@ -264,10 +261,7 @@ class CallNotificationManager(private val context: Context) {
 
                 val name = callContact.name.ifEmpty { context.getString(R.string.unknown_caller) }
                 var callerName = name
-                if (callContact.numberLabel.isNotEmpty()) {
-                    callerName += " - ${callContact.numberLabel}"
-                }
-
+            
                 val icon: Icon? =
                     try {
                         if (callContactAvatar == null) {
@@ -440,10 +434,7 @@ class CallNotificationManager(private val context: Context) {
                 PendingIntent.getBroadcast(context, DECLINE_CALL_CODE, declineCallIntent, PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_MUTABLE)
 
             var callerName = callContact.name.ifEmpty { context.getString(R.string.unknown_caller) }
-            if (callContact.numberLabel.isNotEmpty()) {
-                callerName += " - ${callContact.numberLabel}"
-            }
-
+          
             val icon: Icon? = if (callContactAvatar == null) null
             else Icon.createWithAdaptiveBitmap(callContactAvatar)
 
