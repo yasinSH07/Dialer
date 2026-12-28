@@ -3,6 +3,10 @@
 
     <background android:drawable="@android:color/white"/>
 
-    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+    <foreground>
+        <inset
+            android:drawable="@mipmap/ic_launcher_foreground"
+            android:inset="12%"/>
+    </foreground>
 
 </adaptive-icon>
