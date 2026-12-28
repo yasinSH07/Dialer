@@ -1,9 +1,11 @@
 
-
-name: Build Fossify Phone APK
+name: Build Phone APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -13,24 +15,39 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout source
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java 17
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Foss APK
-        run: ./gradlew :app:assembleFossDebug
+      - name: Prepare local properties
+        run: |
+          cat > local.properties <<'EOF'
+          RIGHT_APP_KEY=
+          PRODUCT_ID_X1=
+          PRODUCT_ID_X2=
+          PRODUCT_ID_X3=
+          SUBSCRIPTION_ID_X1=
+          SUBSCRIPTION_ID_X2=
+          SUBSCRIPTION_ID_X3=
+          SUBSCRIPTION_YEAR_ID_X1=
+          SUBSCRIPTION_YEAR_ID_X2=
+          SUBSCRIPTION_YEAR_ID_X3=
+          EOF
+
+      - name: Build APK
+        run: chmod +x gradlew && ./gradlew :app:assembleFossDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Fossify-Phone-APK
+          name: Phone-APK
           path: app/build/outputs/apk/foss/debug/*.apk
           if-no-files-found: error
