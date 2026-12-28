@@ -76,7 +76,7 @@ fun Context.getAvailableSIMCardLabels(): List<SIMAccount> {
             var address = phoneAccount.address.toString()
             if (address.startsWith("tel:") && address.substringAfter("tel:").isNotEmpty()) {
                 address = Uri.decode(address.substringAfter("tel:"))
-                label += " ($address)"
+                
             }
 
             val simColor = try {
