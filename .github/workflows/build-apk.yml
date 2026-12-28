@@ -1,4 +1,3 @@
-
 name: Build Phone APK
 
 on:
@@ -24,8 +23,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Read Gradle version
+        id: gv
+        run: |
+          echo "v=$(sed -n 's/.*gradle-\(.*\)-\(bin\|all\)\.zip.*/\1/p' gradle/wrapper/gradle-wrapper.properties)" >> "$GITHUB_OUTPUT"
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ steps.gv.outputs.v }}
 
       - name: Prepare local properties
         run: |
@@ -43,7 +49,7 @@ jobs:
           EOF
 
       - name: Build APK
-        run: chmod +x gradlew && ./gradlew :app:assembleFossDebug
+        run: gradle :app:assembleFossDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
